@@ -1,8 +1,13 @@
 import { NestFactory } from '@nestjs/core';
-import { UsersModule } from './app.module.js';
+import { AppModule } from './app.module.js';
+import { createSwaggerDocument } from './utils/swagger.js';
+import { SwaggerModule } from '@nestjs/swagger';
 
 async function bootstrap() {
-  const app = await NestFactory.create(UsersModule);
+  const app = await NestFactory.create(AppModule);
+  const swaggerDocument = createSwaggerDocument(app);
+  SwaggerModule.setup('swagger', app, swaggerDocument);
+  
   await app.listen(process.env.PORT ?? 3000);
 }
 await bootstrap();

@@ -19,16 +19,11 @@ import { UserDto } from './dto/responses/user.dto.js';
 
 @Controller('users')
 export class UserController {
-
-  constructor(
-    private readonly service: UserService,
-  ) {}
+  constructor(private readonly service: UserService) {}
 
   @Post()
   @HttpCode(HttpStatus.CREATED)
-  async createUserRequest(
-    @Body() userSaveDto: UserSaveDto,
-  ): Promise<UserDto> {
+  async createUserRequest(@Body() userSaveDto: UserSaveDto): Promise<UserDto> {
     return await this.service.createUser(userSaveDto);
   }
 
@@ -68,5 +63,4 @@ export class UserController {
   ): Promise<void> {
     await this.service.restoreUserById(id);
   }
-
 }
