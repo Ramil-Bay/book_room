@@ -6,7 +6,7 @@ import { User } from '../user/user.entity.js';
 export class Room {
   @PrimaryGeneratedColumn({ name: 'id' })
   id: number;
-  @Column({name: "number",nullable: false, unique: true})
+  @Column({name: 'number',nullable: false, unique: true})
   number: number;
   @Column({ name: 'number_of_rooms', nullable: false, unique: true })
   numberOfRooms: number;
