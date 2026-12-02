@@ -5,7 +5,7 @@ import { RoomSaveDto } from './dto/requests/room.save-dto.js';
 import { RoomDto } from './dto/responses/room.dto.js';
 import { RoomUpdateDto } from './dto/requests/room.update-dto.js';
 
-Injectable();
+@Injectable()
 export class RoomsService {
   constructor(
     private readonly repository: RoomsRepository,

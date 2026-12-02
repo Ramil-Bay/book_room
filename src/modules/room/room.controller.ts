@@ -26,12 +26,12 @@ export class RoomController {
     return await this.service.createRoom(roomSaveDto);
   }
 
-  @Get()
+  @Get('booked')
   async getAllBookedRoomsRequest(): Promise<RoomDto[]> {
     return await this.service.getAllBookedRooms();
   }
 
-  @Get()
+  @Get('free')
   async getAllFreeRoomsRequest(): Promise<RoomDto[]> {
     return await this.service.getAllFreeRooms();
   }
