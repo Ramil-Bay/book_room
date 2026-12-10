@@ -1,5 +1,5 @@
 export enum ROOM_TYPE {
-  STANDART = 'STANDART',
+  STANDARD = 'STANDARD',
   PREMIUM = 'PREMIUM',
   LUX = 'LUX',
 }
